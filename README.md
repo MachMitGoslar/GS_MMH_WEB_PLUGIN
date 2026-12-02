@@ -109,6 +109,19 @@ Custom DreamForm action that saves form submissions to a configurable MariaDB/My
 ],
 ```
 
+### EmailAction
+
+Replaces DreamForm's email action (same type, existing forms keep working). DreamForm only sends the submitted fields as long as the email has no text of its own; this action lists them below the text. The select "Formularfelder unter dem Text" controls it per email:
+
+| Option             | Behaviour                                                                       |
+|--------------------|---------------------------------------------------------------------------------|
+| empty (automatic)  | Fixed recipient (team): all fields. Recipient from a form field (sender): none  |
+| Alle Felder        | All fields that are not already part of the text                                |
+| Ausgewählte Felder | Exactly the chosen fields                                                       |
+| Keine              | Only the text                                                                   |
+
+Checkbox, radio and select values are shown with the text of the option, uploads with their file name (to attach them, use "Anhänge").
+
 ### Panel Area: Formular-Eingaenge
 
 A custom panel area accessible from the sidebar menu. Provides:

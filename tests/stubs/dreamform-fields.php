@@ -21,6 +21,11 @@ abstract class Field
         return static::TYPE;
     }
 
+    public function key(): string
+    {
+        return str_replace('-', '_', $this->block()->key()->or($this->block()->id())->value());
+    }
+
     public function block(): Block
     {
         return $this->block;

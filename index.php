@@ -1,5 +1,6 @@
 <?php
 
+use GsMmh\WebPlugin\EmailAction;
 use GsMmh\WebPlugin\FormEntries;
 use GsMmh\WebPlugin\NewsletterRecipientAction;
 use GsMmh\WebPlugin\NewsletterRecipients;
@@ -62,7 +63,12 @@ Kirby::plugin('gs-mmh/gs-mmh-web-plugin', [
           return str_replace('</body>', js($script->url(), ['defer' => true]) . '</body>', $html);
       },
       'system.loadPlugins:after' => function () {
-          DreamForm::register(NewsletterRecipientAction::class, TextField::class, TextareaField::class);
+          DreamForm::register(
+              EmailAction::class,
+              NewsletterRecipientAction::class,
+              TextField::class,
+              TextareaField::class,
+          );
       },
     ],
     'areas' => [

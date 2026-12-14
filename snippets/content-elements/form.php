@@ -57,8 +57,8 @@ $class = 'dreamform ' . ($className ?? '');
             'field' => [],
             'label' => [],
             'error' => [],
-            'input' => ['class' => 'dreamform-radio'],
-            'row' => [],
+            'input' => ['class' => ''],
+            'row' => ['class' => 'dreamform-radio'],
         ],
         'checkbox' => [
             'field' => [],
